@@ -8,6 +8,54 @@ Você não precisa saber programar nem instalar nada complicado. Em **3 passos**
 
 ---
 
+## 🔐 Esta versão: DIO Agent com especialização em Segurança
+
+Este repositório é uma evolução do [DIO Agent original](https://github.com/digitalinnovationone/dio-agent), feita como Desafio de Projeto. Além de mentor de estudos, o agente agora atua como **mentor de Segurança da Informação**: analisa vulnerabilidades como um profissional de AppSec e monta trilhas de estudo em cibersegurança.
+
+### A especialização, e por quê
+
+Segurança é uma das áreas que mais exigem pensamento crítico, e um chat genérico tende a entregar a resposta pronta, sem contexto. A ideia aqui foi especializar o agente **só com arquivos** (persona, conhecimento e skills) para que ele:
+
+- **pergunte antes de agir**, entendendo o cenário antes de analisar;
+- explique a falha com **impacto, probabilidade e severidade**, e não só "como corrigir";
+- ensine **segurança defensiva**, com prática apenas em laboratório próprio;
+- mostre a quem está começando **por onde entrar** na área.
+
+### Arquivos criados e alterados
+
+| Arquivo | Tipo | O que mudou |
+|---------|------|-------------|
+| `skills/vulnerability-analysis/SKILL.md` | Skill (nova) | Roteiro de análise de vulnerabilidades: cenário, conceito, risco (impacto, probabilidade e severidade), investigação, correção e verificação do aprendizado |
+| `skills/cybersecurity-path/SKILL.md` | Skill (nova, melhoria escolhida) | Monta uma trilha em cibersegurança: descobre o perfil, recomenda um caminho (Defesa/SOC, AppSec, GRC ou Pentest ético) e passa para a skill `study-plan` montar o cronograma |
+| `agent/knowledge/security-basics.md` | Conhecimento (novo) | Fundamentos: vulnerabilidade, ameaça, risco, princípios de segurança e boas práticas |
+| `agent/persona.md` | Persona (alterada) | Nova seção "Especialização em Segurança": postura de mentor que pergunta antes de responder |
+| `AGENTS.md` | Instruções (alterado) | As duas skills na tabela de Skills, o `security-basics.md` na base de conhecimento e a seção "Security Skills" |
+| `agent/app.py` | Laboratório | Código de login usado como alvo de teste: a versão original tinha SQL Injection; a versão atual está corrigida com consulta parametrizada e hash de senha |
+
+### Como rodar no harness
+
+1. Instale um harness compatível com `AGENTS.md`. Eu usei o **Claude Code**, pela extensão do VS Code (procure "Claude Code" na aba Extensões).
+2. Clone este repositório e abra a pasta no VS Code.
+3. Abra o painel do Claude (ícone no canto superior direito do editor). O Claude Code lê o `CLAUDE.md`, que aponta para o `AGENTS.md`, e o agente já começa especializado.
+4. Teste com perguntas como:
+   - *"Analise o arquivo `agent/app.py` e me diga se há alguma vulnerabilidade."* → usa `vulnerability-analysis`
+   - *"Quero entrar em cibersegurança, mas não sei por onde começar."* → usa `cybersecurity-path` (melhoria escolhida)
+
+Para os demais harnesses (Antigravity, Codex, OpenCode, Hermes), siga o passo a passo [logo abaixo](#-comece-em-3-passos).
+
+### Ética
+
+Todos os testes usam **apenas código meu, em laboratório** (`agent/app.py` com um banco SQLite local). As skills orientam o agente a nunca incentivar testes em sistemas de terceiros sem autorização.
+
+### Evidências
+
+<!-- Coloque os prints em docs/prints/ e troque esta lista pelas imagens, por exemplo: ![Análise do app.py](docs/prints/analise-app.png) -->
+- Análise do `app.py` feita pelo agente (falha, ATT&CK T1190, correção).
+- Perguntas de contexto que o agente faz antes de analisar ou recomendar uma trilha.
+- Comparação com a mesma pergunta num chat genérico.
+
+---
+
 ## ✨ Três palavras para começar
 
 - 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
@@ -57,6 +105,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Trilha em Cibersegurança](skills/cybersecurity-path/SKILL.md) | Ajuda você a escolher uma área em segurança e a ordem dos estudos | "Quero entrar em cibersegurança, por onde começo?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -135,8 +184,11 @@ Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um 
 
 ---
 
-## 💬 Sobre este projeto
+Exemplos de dialogo com o agente:
 
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)    
+![alt text](image-3.png)
+![alt text](image-4.png)
+![alt text](image-5.png)
